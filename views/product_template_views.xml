@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_lindau_ai" model="ir.ui.view">
+        <field name="name">product.template.form.lindau.ai</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_lindau_generate_ai_description"
+                        string="Generar descripción IA"
+                        type="object"
+                        class="oe_highlight"
+                        attrs="{'invisible': [('sale_ok','=',False)]}"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Lindau IA">
+                    <group>
+                        <field name="lindau_ai_review_notes" placeholder="Aquí aparecerán avisos: falta ancho, composición dudosa, etc."/>
+                    </group>
+                    <group string="Auditoría" groups="base.group_system">
+                        <field name="lindau_ai_last_prompt" readonly="1"/>
+                        <field name="lindau_ai_last_response" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
